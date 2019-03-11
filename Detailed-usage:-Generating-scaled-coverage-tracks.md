@@ -75,3 +75,8 @@ Finally, we generate the scaled coverage tracks
 
     ./BAMscale scale --bam CEM_CPT0h.sorted.dedup.bam -t 4
     ./BAMscale scale --bam CEM_CPT4h.sorted.dedup.bam -t 4
+
+The output of the two commands will be two BigWig files. BAMscale "scale" function appends the ".bw" suffix to the end of the input file. For these two examples, the output names will be:
+
+    1) CEM_CPT0H.sorted.dedup.bam.bw
+    2) CEM_CPT4H.sorted.dedup.bam.bw
