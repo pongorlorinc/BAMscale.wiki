@@ -1,7 +1,35 @@
+BAMscale can quantify a set of peaks in BED format from one or multiple BAM files. The output files are raw read counts, as well as FPKM, library and TPM [normalized](https://github.com/pongorlorinc/BAMscale/wiki/Peak-quantifying/_edit#normalization-of-read-counts) peak scores (one file for each).
+A tutorial can be found [here](https://github.com/pongorlorinc/BAMscale/wiki/Detailed-usage:-Quantifying-peak-coverages-from-multiple-BAM-files)
+
+**Basic command (example)**
+
+    ./BAMscale cov --bed <preaks.bed> --bam <SAMPLE1.bam> --bam <SAMPLE2.bam> ... --bam <SAMPLEn.bam>
+
+These are the topics on this page:
+
+1) [Command line options](https://github.com/pongorlorinc/BAMscale/wiki/Peak-quantifying/_edit#command-line-options)
+
+2) [Output examples](https://github.com/pongorlorinc/BAMscale/wiki/Peak-quantifying#output-examples)
+
+3) [Normalizations](https://github.com/pongorlorinc/BAMscale/wiki/Peak-quantifying/_edit#normalization-of-read-counts)
 
 
+## Command line options
+There are two required parameters: 1) BED file, and 2) one (or multiple) BAM files. 
 
-    Usage: BAMcompare cov [OPTIONS] --bed <BEDFILE> --bam <BAM_1> (--bam <BAM_2> ... --bam <BAM_N>)
+A parameter of interest is the output control. This can either be done, by specifying an output folder:
+
+    --outdir|-o <str>	Output directory name (default: '.')
+
+or an output prefix (this can contain the output path as well):
+
+    --prefix|-n <str>   Prefix for output.
+
+
+**Full command for BAMscale**
+
+
+    Usage: BAMscale cov [OPTIONS] --bed <BEDFILE> --bam <BAM_1> (--bam <BAM_2> ... --bam <BAM_N>)
 
     Output: Coverage tables (un-normalized, library-size normalized, FPKM and TPM)
 
@@ -12,7 +40,6 @@
     Library options:
     	--libtype|-l <str>	Sequencing type to be used. Can be: single, paired, and auto (default: autodetect)
     	--frag|-f <flag>	Compute coverage using fragments instead of reads (default: no)
-    	--fragsize|-a <int>	Fragment size to be used to extend single-end library reads
     	--strand|-s <flag>	Reads need to have same orientation of peaks (default: unstranded)
     	--rstrand|-r <flag>	Reads need to have reverse orientation of peaks (default: unstranded)
 
@@ -40,6 +67,24 @@
 
     Performance options:
     	--threads|-t <int>	No. of threads to use (default: 1)
+
+**Description of some important parameters**
+
+If there are regions (in a BED file), that might have unnecessarily high coverages, that might skew you results, specify this in the command:
+ 
+    --bedsubtract <BEDfile> 
+
+If you absolutely want to include duplicate alignments in the calculation, use this flag:
+
+    --keepdup
+
+If it is necessary, to count read pairs as one, use this flag: 
+
+    --frag
+
+Filtering based on mapping quality (eg. 10):
+
+    --mapq 10
 
 
 ## Output examples
