@@ -8,6 +8,7 @@ For benchmarking purposes, data from ATAC-seq was used:
 [Pubmed](https://www.ncbi.nlm.nih.gov/pubmed/29395061) and 
 [GEO page](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE101512).
 
+Sample processing was done as specified [here](https://github.com/pongorlorinc/BAMscale/wiki/Benchmarking#pre-processing-atac-seq-data).
 
 ## Performance and validation of peak quantification
 In the six processed ATAC-seq samples, a total of 32,819 peaks were identified (transposase-accessible chromatin regions).
