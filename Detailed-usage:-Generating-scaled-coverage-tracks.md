@@ -58,7 +58,7 @@ Download
 
     samtools CEM_CPT4h.sorted.dedup.bam
 
-### 4) Generating Rscaled coverage tracks
+### 4) Generating scaled coverage tracks
 
     ./BAMscale scale --bam CEM_CPT0h.sorted.dedup.bam -t 4
     ./BAMscale scale --bam CEM_CPT4h.sorted.dedup.bam -t 4
