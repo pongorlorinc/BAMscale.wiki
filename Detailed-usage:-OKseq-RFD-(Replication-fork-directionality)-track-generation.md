@@ -15,13 +15,13 @@ This command will generate three files in [BigWig](https://genome.ucsc.edu/golde
 **comparison with a published dataset**
 
 Here is a small comparison from OK-seq in mouse published [here](https://www.ncbi.nlm.nih.gov/pubmed/30078706).
-(_Generating the coverage tracks took ~1minute using 4 threads_). A detailed walkthrough of the processing can be seen below!
+(_Generating the coverage tracks took ~3 minutes using 4 threads_). A detailed walkthrough of the processing can be seen below!
 
 ### FIGURE goes in here (IGV screenshot)
 
 
 **_warning_**:
-When using this function, process **_one_** file at a time (otherwise the program will just immediately exit).****
+When using this function, process **_one_** file at a time (otherwise the program will just immediately exit).
 
 ## Preparing input data for BAMscale
 
