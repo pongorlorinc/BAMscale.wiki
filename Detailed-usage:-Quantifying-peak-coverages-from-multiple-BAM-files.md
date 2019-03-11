@@ -1,5 +1,7 @@
 # WORK in progress!!!
 
+A detailed description can be found [here](https://github.com/pongorlorinc/BAMscale/wiki/Peak-quantifying)
+
 Quantification of peaks is a one step process with BAMscale. As input, you need a bed file, with peaks to quantify, and one or more BAM files.
 
 **Basic command (example)**
