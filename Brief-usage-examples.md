@@ -20,3 +20,18 @@ This will output four tables with the quantified peaks:
 
 ## Generating scaled coverage tracks
 
+BAMscale can scale one (or more) BAM files to generate coverage tracks ready for visualization. This step generally takes ~3-5 minutes for standard ATAC-seq/ChIP-seq data to ~20 minutes for genome sequencing data (100Gb in total size) using 4 threads.
+
+A tutorial can be found [here](https://github.com/pongorlorinc/BAMscale/wiki/Scaling-BAM-files-from-DNA-seq-data).
+
+There is one main parameter here: BAM file(s).
+
+The output of the two command is a BigWig file. BAMscale "scale" function appends the ".bw" suffix to the end of the input file. For a BAM file named "**sample.bam**" the output will be:
+
+    sample.bam.bw
+
+**Basic command (example)**
+
+    ./BAMcompare scale -t 4 --bam <BAM_1> (--bam <BAM_2> ... --bam <BAM_N>)
+
+Output: Coverage track(s)s in BigWig format. If default scaling is used, samples can (and should) be processed separately, since data is scaled to the genome.
