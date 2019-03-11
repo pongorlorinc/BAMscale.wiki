@@ -8,20 +8,22 @@ The BAMscale "scale" program can generate a scaled coverage track directly from 
 
 Specifying "-t 4" tells BAMscale, to use 4 processing threads, instead of the default 1. Each chromosome is processed by one thread, so in this example, 4 chromosomes are processed in parallel. Note: increasing no. of threads over 4 might not increase performance substantially ([benchmarks](https://github.com/pongorlorinc/BAMscale/wiki/Benchmarking)).
 
+The output of the two command is a BigWig file. BAMscale "scale" function appends the ".bw" suffix to the end of the input file. For a BAM file named "**sample.bam**" the output will be:
+
+    sample.bam.bw
+
 **comparison with a published dataset**
 
 As a comparison, we will process data from [here](https://www.ncbi.nlm.nih.gov/pubmed/29395061).
 A detailed walkthrough of the processing can be seen below!
+
+In this case, we will compare the ATAC-seq signal in CEM-CCRF cells that are untreated ([SRR5831755](https://www.ncbi.nlm.nih.gov/sra/?term=SRR5831755)) or treated with CPT for 4 hours ([SRR5831757](https://www.ncbi.nlm.nih.gov/sra/?term=SRR5831757))
 
 In this example we can see a strong focal increase in the TOP1 gene promoter induced by CPT treatment (lower track), compared to the untreated (upper track) condition.
 
 <img src="https://github.com/pongorlorinc/BAMscale/blob/master/doc/images/Detailed_usage_ATAC_exampleTOP1.png"  width="600" height="200" />
 
 ## Preparing input data for BAMscale
-
-SRR5831757
-SRR5831755
-
 ### 1) Download files from SRA in fastq format
 The first step is to download the samples using the [sratoolkit](https://github.com/ncbi/sra-tools). 
 
