@@ -11,9 +11,11 @@ Specifying "-t 4" tells BAMscale, to use 4 processing threads, instead of the de
 **comparison with a published dataset**
 
 As a comparison, we will process data from [here](https://www.ncbi.nlm.nih.gov/pubmed/29395061).
-(_Generating the coverage tracks took ~3 minute3 using 4 threads_). A detailed walkthrough of the processing can be seen below!
+A detailed walkthrough of the processing can be seen below!
 
+In this example we can see a strong focal increase in the TOP1 gene promoter induced by CPT treatment (lower track), compared to the untreated (upper track) condition.
 
+<img src="https://github.com/pongorlorinc/BAMscale/blob/master/doc/images/Detailed_usage_ATAC_exampleTOP1.png"  width="600" height="200" />
 
 ## Preparing input data for BAMscale
 
@@ -21,20 +23,28 @@ SRR5831757
 SRR5831755
 
 ### 1) Download files from SRA in fastq format
-Download 
+The first step is to download the samples using the [sratoolkit](https://github.com/ncbi/sra-tools). 
 
      fasterq-dump SRR5831757 --split-3
      fasterq-dump SRR5831755 --split-3
 
 ### 2) Aligning reads with BWA mem
+Raw reads are aligned with the [BWA](https://github.com/lh3/bwa) mem aligner using default alignment settings (but multithreaded) to the hg19 human genome. Reads aligned with BWA were directly converted from SAM format to BAM format using [samtools](https://github.com/samtools/). 
+
+**Sample CEM_CPT0h (SRR5831755)**
 
     bwa mem -t 8 <hg19.idx> SRR5831755_1.fastq SRR5831755_2.fastq \
         | samtools view -Sbh > CEM_CPT0h.unsorted.bam
+
+**Sample CEM_CPT4h (SRR5831757)**
 
     bwa mem -t 8 <hg19.idx> SRR5831757_1.fastq SRR5831757_2.fastq \
         | samtools view -Sbh > CEM_CPT4h.unsorted.bam
 
 ### 3) Sorting reads and marking duplicates
+Next, we sort reads, mark duplicates, and index the BAM files.
+
+**Sample CEM_CPT0h (SRR5831755)**
 
     samtools sort -o CEM_CPT0h.sorted.bam CEM_CPT0h.unsorted.bam
 
@@ -46,6 +56,8 @@ Download
           M=CEM_CPT0h.sorted.dedup.metrics
 
     samtools index CEM_CPT0h.sorted.dedup.bam
+
+**Sample CEM_CPT4h (SRR5831757)**
 
     samtools sort -o CEM_CPT4h.sorted.bam CEM_CPT4h.unsorted.bam
 
@@ -59,6 +71,7 @@ Download
     samtools CEM_CPT4h.sorted.dedup.bam
 
 ### 4) Generating scaled coverage tracks
+Finally, we generate the scaled coverage tracks
 
     ./BAMscale scale --bam CEM_CPT0h.sorted.dedup.bam -t 4
     ./BAMscale scale --bam CEM_CPT4h.sorted.dedup.bam -t 4
