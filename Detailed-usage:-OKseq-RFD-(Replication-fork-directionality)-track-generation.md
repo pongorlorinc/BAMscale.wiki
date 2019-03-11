@@ -2,7 +2,9 @@ Generating RFD track and scaled Watson/Crick strand coverage tracks is a one ste
 
 **Basic command (example)**
 
-    ./BAMscale scale --bam <INPUT_OKseq.bam> --operation rfd --binsize 10000
+    ./BAMscale scale --bam <INPUT_OKseq.bam> --operation rfd --binsize 10000 -t 4
+
+Specifying "-t 4" tells BAMscale, to use 4 processing threads, instead of the default 1. Each chromosome is processed by one thread, so in this example, 4 chromosomes are processed in parallel. Note: increasing no. of threads over 4 might not increase performance substantially ([benchmarks](https://github.com/pongorlorinc/BAMscale/wiki/Benchmarking)).
 
 This command will generate three files in [BigWig](https://genome.ucsc.edu/goldenpath/help/bigWig.html) format:
 
@@ -24,7 +26,7 @@ When using this function, process **_one_** file at a time (otherwise the progra
 ## Preparing input data for BAMscale
 
 ### 1) Download files from SRA in fastq format
-Download 
+Download
 
      fasterq-dump SRR7440353 --split-3
 
@@ -44,7 +46,7 @@ Download
           O=SRR7440353.sorted.dedup.bam \
           M=SRR7440353.sorted.dedup.metrics
 
-    samtools SRR7440353.sorted.dedup.bam
+    samtools index SRR7440353.sorted.dedup.bam
 
 ### 4) Generating RFD track and scaled Watson/Crick strand coverage tracks
 
