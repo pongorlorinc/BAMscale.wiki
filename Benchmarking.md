@@ -56,7 +56,7 @@ The aligned and unsorted reads were then sorted by samtools. Sorted reads were t
 
     samtools index out.sorted.bam
 
-    java -Xmx8g -jar picartools.jar MarkDuplicates \
+    java -Xmx8g -jar picardtools.jar MarkDuplicates \
           I=out.sorted.bam \
           O=out.sorted.dedup.bam \
           M=out.sorted.dedup.metrics
