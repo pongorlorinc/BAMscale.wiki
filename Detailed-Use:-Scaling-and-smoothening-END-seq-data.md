@@ -24,7 +24,14 @@ These commands will output two BigWig files:
     1) END_seq_aB_28h_NT_rep1.sorted.dedup.bam.bw
     2) END_seq_aB_28h_HU_28h_10mM_rep1.sorted.dedup.bam.bw
 
-As comparison, we can download the BigWig files from the paper that was deposited for the samples [END_seq_aB_28h_NT_rep1](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM3227947) and [END_seq_aB_28h_HU_28h_10mM_rep1](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM3227944) (bottom of the GEO page).
+As comparison, we can download the BigWig files from the paper that was deposited for the samples [END_seq_aB_28h_NT_rep1](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM3227947) and [END_seq_aB_28h_HU_28h_10mM_rep1](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM3227944) (bottom of the GEO page). Additionally, we can compare the results to the OK-seq as well ([OK_seq_aB_72h_NT_rep1](https://www.ncbi.nlm.nih.gov/sra/?term=SRR7440353)). We have a short [tutorial](https://github.com/pongorlorinc/BAMscale/wiki/Detailed-Use:-OKseq-RFD-(Replication-Fork-Directionality)-Track-Generation), where we reproduce the OK-seq results.
+
+<p align="center">
+<br>
+<img src="https://github.com/pongorlorinc/BAMscale/blob/master/doc/images/Detailed_usage_ENDseq.png"  width="600" height="200" />
+<br>
+<br>
+</p>
 
 
 ## Preparing input data for BAMscale
