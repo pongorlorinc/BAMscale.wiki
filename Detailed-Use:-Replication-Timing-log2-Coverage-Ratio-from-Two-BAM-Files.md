@@ -90,12 +90,17 @@ Next, we sort reads, mark duplicates, and index the BAM files.
     samtools Repli_seq_aB_48h_NT_rep1.sorted.dedup.bam
 
 ### 4) Generating Scaled Coverage Tracks
-Finally, we generate the scaled coverage tracks
+Finally, we generate the log2 track and scaled coverage tracks
 
-    ./BAMscale scale --bam Repli_seq_aB_48h_NT_rep1.sorted.dedup.bam -t 4
-    ./BAMscale scale --bam Repli_seq_rB_0h_NT_rep1.sorted.dedup.bam -t 4
+    ./BAMscale scale --bam Repli_seq_rB_0h_NT_rep1.sorted.dedup.bam \
+        --bam Repli_seq_aB_48h_NT_rep1.sorted.dedup.bam \
+        -t 8 \
+        --operation log2 \
+        --binsize 100 \
+        --smoothen 500
 
 The output of the two commands will be two BigWig files. BAMscale "scale" function appends the ".bw" suffix to the end of the input file. For these two examples, the output names will be:
 
     1) Repli_seq_aB_48h_NT_rep1.sorted.dedup.bam.bw
     2) Repli_seq_rB_0h_NT_rep1.sorted.dedup.bam.bw
+    3) Repli_seq_aB_48h_NT_rep1.sorted.dedup.bam_vs_Repli_seq_rB_0h_NT_rep1.sorted.dedup.bam.log2.bw
