@@ -8,9 +8,8 @@ Welcome to the BAMscale wiki!
 2. [Installation](https://github.com/pongorlorinc/BAMscale/wiki/Installation)
 3. [Benchmarks](https://github.com/pongorlorinc/BAMscale/wiki/Benchmarking)
 4. [Quantifying peaks with "cov"](https://github.com/pongorlorinc/BAMscale/wiki/Peak-quantifying)
-5. [Visualizing global changes of quantified peaks](https://github.com/pongorlorinc/BAMscale/wiki/Visualizing-normalized-coverage-tracks)
-6. [Scaling samples with "scale" from DNA-seq data](https://github.com/pongorlorinc/BAMscale/wiki/Scaling-BAM-files-from-DNA-seq-data)
-7. [Generating RFD track from OK-seq](https://github.com/pongorlorinc/BAMscale/wiki/Detailed-usage:-OKseq-RFD-(Replication-fork-directionality)-track-generation)
+5. [Scaling samples with "scale" from DNA-seq data](https://github.com/pongorlorinc/BAMscale/wiki/Scaling-BAM-files-from-DNA-seq-data)
+6. [Generating RFD track from OK-seq](https://github.com/pongorlorinc/BAMscale/wiki/Detailed-usage:-OKseq-RFD-(Replication-fork-directionality)-track-generation)
 
 ## Some more detailed tutorials
 1. [OK-seq](https://github.com/pongorlorinc/BAMscale/wiki/Detailed-usage:-OKseq-RFD-(Replication-fork-directionality)-track-generation)
