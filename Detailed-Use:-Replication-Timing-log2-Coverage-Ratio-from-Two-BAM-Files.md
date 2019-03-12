@@ -41,7 +41,7 @@ The command will output three BigWig files:
 
 As a comparison, we will add the [END-seq](https://github.com/pongorlorinc/BAMscale/wiki/Detailed-Use:-Scaling-and-smoothening-END-seq-data) and [OK-seq](https://github.com/pongorlorinc/BAMscale/wiki/Detailed-Use:-OKseq-RFD-(Replication-Fork-Directionality)-Track-Generation) data as well. 
 
-The upper track is the replication timing (log2) coverage track. The middle two tracks are from END-seq data, while the (green/red) dotplot is the OK-seq data.
+The upper track is the replication timing (log2) coverage track. The middle two tracks are from END-seq data, while the (green/red) dotplot is the OK-seq data (meaning where there is a Watson/Crick strand switch in OK-seq,there is END-seq signal as well). 
 
 **Chromosome 1 (full)**
 <p align="center">
