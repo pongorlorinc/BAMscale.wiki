@@ -1,32 +1,32 @@
-BAMscale can quantify a set of peaks in BED format from one or multiple BAM files. The output files are raw read counts, as well as FPKM, library and TPM [normalized](https://github.com/pongorlorinc/BAMscale/wiki/Peak-quantifying#normalization-of-read-counts) peak scores (one file for each).
+BAMscale can quantify peaks in BED format from one or multiple BAM files. The output files are raw read counts, as well as FPKM, library and TPM [normalized](https://github.com/pongorlorinc/BAMscale/wiki/Peak-quantifying#normalization-of-read-counts) peak-scores (one file for each).
 A tutorial can be found [here](https://github.com/pongorlorinc/BAMscale/wiki/Detailed-usage:-Quantifying-peak-coverages-from-multiple-BAM-files).
 
 **Basic command (example)**
 
     ./BAMscale cov --bed <preaks.bed> --bam <SAMPLE1.bam> --bam <SAMPLE2.bam> ... --bam <SAMPLEn.bam>
 
-These are the topics on this page:
+Topics on this page:
 
-1) [Command line options](https://github.com/pongorlorinc/BAMscale/wiki/Peak-quantifying/_edit#command-line-options)
+1) [Command Line Options](https://github.com/pongorlorinc/BAMscale/wiki/Peak-quantifying/_edit#command-line-options)
 
-2) [Output examples](https://github.com/pongorlorinc/BAMscale/wiki/Peak-quantifying#output-examples)
+2) [Output Examples](https://github.com/pongorlorinc/BAMscale/wiki/Peak-quantifying#output-examples)
 
 3) [Normalizations](https://github.com/pongorlorinc/BAMscale/wiki/Peak-quantifying/_edit#normalization-of-read-counts)
 
 
-## Command line options
+## Command Line Options
 There are two required parameters: 1) BED file, and 2) one (or multiple) BAM files. 
 
-A parameter of interest is the output control. This can either be done, by specifying an output folder:
+A parameter of interest is the output control. This can be done by specifying an output folder:
 
     --outdir|-o <str>	Output directory name (default: '.')
 
-or an output prefix (this can contain the output path as well):
+and/or by specifying an output prefix (you can reduce the length by including the full path here; not in "-o"):
 
     --prefix|-n <str>   Prefix for output.
 
 
-**Full command for BAMscale**
+**Full Man-Page for BAMscale**
 
 
     Usage: BAMscale cov [OPTIONS] --bed <BEDFILE> --bam <BAM_1> (--bam <BAM_2> ... --bam <BAM_N>)
@@ -68,7 +68,7 @@ or an output prefix (this can contain the output path as well):
     Performance options:
     	--threads|-t <int>	No. of threads to use (default: 1)
 
-**Description of some important parameters**
+**Description of Important Parameters**
 
 If there are regions (in a BED file), that might have unnecessarily high coverages, that might skew you results, specify this in the command:
  
@@ -87,20 +87,23 @@ Filtering based on mapping quality (eg. 10):
     --mapq 10
 
 
-## Output examples
+## Output Examples
 
 
 **An example of a raw read count file (table)**
 
+<p align="center">
 <img src="https://github.com/pongorlorinc/BAMscale/blob/master/doc/images/Read_count_matrix_example.png"  width="500" height="180" />
+</p>
 
 
 ## Normalization of read counts
 After peak quantification, three different matrices are outputted for three normalization methods.  
 
-### 1) FPKM normalization
+### 1) FPKM Normalization
 A standard normalization method. Read counts are divided by the length of peaks (in kilo) and the library size (million of reads). 
 
+<p align="center">
 <br>
 <br>
 
@@ -108,12 +111,14 @@ A standard normalization method. Read counts are divided by the length of peaks 
 
 <br>
 <br>
+</p>
 
 This is the most widely used, as it scales for library size, and peak length as well.
 
 ### 2) Library size normalization
 This is a simpler method that normalizes to the library of the smallest sample, without normalizing for peak lengths. 
 
+<p align="center">
 <br>
 <br>
 
@@ -121,10 +126,12 @@ This is a simpler method that normalizes to the library of the smallest sample, 
 
 <br>
 <br> 
+</p>
 
 ### 3) TPM normalization
 A very similar method to FPKM. First, the reads/kilo (RPK) is summed of for every peak in each sample. The total RPK of every sample is divided by 1 million, giving the "per million" scaling for each sample. After that, the RPK of every peak is divided by the samples scaling factor.  
 
+<p align="center">
 <br>
 <br> 
 
@@ -132,5 +139,6 @@ A very similar method to FPKM. First, the reads/kilo (RPK) is summed of for ever
 
 <br>
 <br> 
+</p>
 
 This normalization (at least in my case) seems to generate more consistent results with DESeq2. A more detailed explanation can be found [here](https://www.rna-seqblog.com/rpkm-fpkm-and-tpm-clearly-explained/) and a nice [video](https://www.youtube.com/watch?v=TTUrtCY2k-w)
