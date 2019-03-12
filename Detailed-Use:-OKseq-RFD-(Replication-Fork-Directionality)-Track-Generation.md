@@ -1,6 +1,6 @@
 Generating RFD track and scaled Watson/Crick strand coverage tracks is a one step process with BAMscale. As input, you need to pick an OK-seq BAM file, specify the RFD operation, and set the binsize. Generally, the bin size is set to 10k.
 
-**Basic command (example)**
+**Basic Command (example)**
 
     ./BAMscale scale --bam <INPUT_OKseq.bam> --operation rfd --binsize 10000 -t 4
 
