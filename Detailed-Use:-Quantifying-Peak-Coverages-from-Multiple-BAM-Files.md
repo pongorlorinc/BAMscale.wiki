@@ -14,7 +14,6 @@ This command will generate for files containing the quantified peaks:
     4. Library-Size Normalized Peaks
 
 <br>
-<br>
 
 ## Comparing ATAC-seq changes induced from treatment
 For input data, we use ATAC-seq from:
@@ -25,9 +24,9 @@ For input data, we use ATAC-seq from:
 [GEO page](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE101512).
 
 <br>
-<br>
 
 A detailed walkthrough of the processing can be seen [below](https://github.com/pongorlorinc/BAMscale/wiki/Detailed-usage%3A-Quantifying-peak-coverages-from-multiple-BAM-files/_edit#preparing-input-data-for-bamscale)!
+
 <br>
 
 After the alignment, peak-calling, and peak-merging, we are left with 6 BAM (coverage) files and one BED (peak) file. Three BAM files originate from CEM-CCRF cell line, that are either untreated, or treated with CPT for 2 and 4 hours. The other three BAM files are from CB45 (CEM-CCRF SLFN11 gene knockout) cells that were untreated, or treated with CPT for 2 and 4 hours.
