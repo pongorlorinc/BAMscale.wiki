@@ -27,7 +27,7 @@ Grey and black coverage tracks are the Watson/Crick scaled coverage tracks, that
 
 There are some minor differences, however the overall tendencies are the same.
 
-**_warning_**:
+**_WARNING_**:
 When using this function, process **_one_** file at a time (otherwise the program will just immediately exit).
 
 ## Preparing input data for BAMscale
