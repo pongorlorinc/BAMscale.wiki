@@ -1,5 +1,3 @@
-# WORK in progress!!!
-
 A detailed description can be found [here](https://github.com/pongorlorinc/BAMscale/wiki/Peak-quantifying)
 
 Quantification of peaks is a one step process with BAMscale. As input, you need a bed file, with peaks to quantify, and one or more BAM files.
@@ -16,26 +14,166 @@ This command will generate for files containing the quantified peaks:
     4. library-size normalized peaks
 
 ## Preparing input data for BAMscale
-
 ### 1) Download files from SRA in fastq format
-Download 
+The first step is to download the samples using the [sratoolkit](https://github.com/ncbi/sra-tools). 
 
-     fasterq-dump SRR7440353 --split-3
+     fasterq-dump SRR5831755 --split-3
+     fasterq-dump SRR5831756 --split-3
+     fasterq-dump SRR5831757 --split-3
+     fasterq-dump SRR5831758 --split-3
+     fasterq-dump SRR5831759 --split-3
+     fasterq-dump SRR5831760 --split-3
 
 ### 2) Aligning reads with BWA mem
+Raw reads are aligned with the [BWA](https://github.com/lh3/bwa) mem aligner using default alignment settings (but multithreaded) to the hg19 human genome. Reads aligned with BWA were directly converted from SAM format to BAM format using [samtools](https://github.com/samtools/). 
 
-    bwa mem -t 8 <mm10.idx> SRR7440353_1.fastq SRR7440353_2.fastq \
-        | samtools view -Sbh > SRR7440353.unsorted.bam
+**Sample CEM_CPT0h (SRR5831755)**
+
+    bwa mem -t 8 <hg19.idx> SRR5831755_1.fastq SRR5831755_2.fastq \
+        | samtools view -Sbh > CEM_CPT0h.unsorted.bam
+
+**Sample CEM_CPT4h (SRR5831756)**
+
+    bwa mem -t 8 <hg19.idx> SRR5831756_1.fastq SRR5831756_2.fastq \
+        | samtools view -Sbh > CEM_CPT2h.unsorted.bam
+
+**Sample CEM_CPT4h (SRR5831757)**
+
+    bwa mem -t 8 <hg19.idx> SRR5831757_1.fastq SRR5831757_2.fastq \
+        | samtools view -Sbh > CEM_CPT4h.unsorted.bam
+
+**Sample CEM_CPT0h (SRR5831758)**
+
+    bwa mem -t 8 <hg19.idx> SRR5831758_1.fastq SRR5831758_2.fastq \
+        | samtools view -Sbh > CB45_CPT0h.unsorted.bam
+
+**Sample CEM_CPT4h (SRR5831759)**
+
+    bwa mem -t 8 <hg19.idx> SRR5831759_1.fastq SRR5831759_2.fastq \
+        | samtools view -Sbh > CB45_CPT2h.unsorted.bam
+
+**Sample CEM_CPT4h (SRR5831760)**
+
+    bwa mem -t 8 <hg19.idx> SRR5831760_1.fastq SRR5831760_2.fastq \
+        | samtools view -Sbh > CB45_PT4h.unsorted.bam
+
 
 ### 3) Sorting reads and marking duplicates
+Next, we sort reads, mark duplicates, and index the BAM files.
 
-    samtools sort -o SRR7440353.sorted.bam SRR7440353.unsorted.bam
+**Sample CEM_CPT0h (SRR5831755)**
 
-    samtools index SRR7440353.sorted.bam
+    samtools sort -o CEM_CPT0h.sorted.bam CEM_CPT0h.unsorted.bam
+
+    samtools index CEM_CPT0h.sorted.bam
 
     java -Xmx8g -jar picardtools.jar MarkDuplicates \
-          I=SRR7440353.sorted.bam \
-          O=SRR7440353.sorted.dedup.bam \
-          M=SRR7440353.sorted.dedup.metrics
+          I=CEM_CPT0h.sorted.bam \
+          O=CEM_CPT0h.sorted.dedup.bam \
+          M=CEM_CPT0h.sorted.dedup.metrics
 
-    samtools SRR7440353.sorted.dedup.bam
+    samtools index CEM_CPT0h.sorted.dedup.bam
+
+**Sample CEM_CPT2h (SRR5831756)**
+
+    samtools sort -o CEM_CPT2h.sorted.bam CEM_CPT0h.unsorted.bam
+
+    samtools index CEM_CPT2h.sorted.bam
+
+    java -Xmx8g -jar picardtools.jar MarkDuplicates \
+          I=CEM_CPT2h.sorted.bam \
+          O=CEM_CPT2h.sorted.dedup.bam \
+          M=CEM_CPT2h.sorted.dedup.metrics
+
+    samtools index CEM_CPT2h.sorted.dedup.bam
+
+
+**Sample CEM_CPT4h (SRR5831757)**
+
+    samtools sort -o CEM_CPT4h.sorted.bam CEM_CPT4h.unsorted.bam
+
+    samtools index CEM_CPT4h.sorted.bam
+
+    java -Xmx8g -jar picardtools.jar MarkDuplicates \
+          I=CEM_CPT4h.sorted.bam \
+          O=CEM_CPT4h.sorted.dedup.bam \
+          M=CEM_CPT4h.sorted.dedup.metrics
+
+    samtools CEM_CPT4h.sorted.dedup.bam
+
+**Sample CB45_CPT0h (SRR5831758)**
+
+    samtools sort -o CB45_CPT0h.sorted.bam CB45_CPT0h.unsorted.bam
+
+    samtools index CB45_CPT0h.sorted.bam
+
+    java -Xmx8g -jar picardtools.jar MarkDuplicates \
+          I=CB45_CPT0h.sorted.bam \
+          O=CB45_CPT0h.sorted.dedup.bam \
+          M=CB45_CPT0h.sorted.dedup.metrics
+
+    samtools index CB45_CPT0h.sorted.dedup.bam
+
+**Sample CB45_CPT2h (SRR5831759)**
+
+    samtools sort -o CB45_CPT2h.sorted.bam CB45_CPT2h.unsorted.bam
+
+    samtools index CB45_CPT2h.sorted.bam
+
+    java -Xmx8g -jar picardtools.jar MarkDuplicates \
+          I=CB45_CPT2h.sorted.bam \
+          O=CB45_CPT2h.sorted.dedup.bam \
+          M=CB45_CPT2h.sorted.dedup.metrics
+
+    samtools index CB45_CPT2h.sorted.dedup.bam
+
+**Sample CB45_CPT4h (SRR5831760)**
+
+    samtools sort -o CB45_CPT4h.sorted.bam CB45_CPT4h.unsorted.bam
+
+    samtools index CB45_CPT4h.sorted.bam
+
+    java -Xmx8g -jar picardtools.jar MarkDuplicates \
+          I=CB45_CPT4h.sorted.bam \
+          O=CB45_CPT4h.sorted.dedup.bam \
+          M=CB45_CPT4h.sorted.dedup.metrics
+
+    samtools index CB45_CPT4h.sorted.dedup.bam
+
+### 4) Calling peaks with [MACS](https://github.com/taoliu/MACS)
+    macs2 callpeak -t CEM_CPT0h.sorted.dedup.bam --nomodel -g hs -f BAMPE -q 0.01 -n CEM_CPT0h
+    macs2 callpeak -t CEM_CPT2h.sorted.dedup.bam --nomodel -g hs -f BAMPE -q 0.01 -n CEM_CPT2h
+    macs2 callpeak -t CEM_CPT4h.sorted.dedup.bam --nomodel -g hs -f BAMPE -q 0.01 -n CEM_CPT4h
+    macs2 callpeak -t CB45_CPT0h.sorted.dedup.bam --nomodel -g hs -f BAMPE -q 0.01 -n CB45_CPT0h
+    macs2 callpeak -t CB45_CPT2h.sorted.dedup.bam --nomodel -g hs -f BAMPE -q 0.01 -n CB45_CPT2h
+    macs2 callpeak -t CB45_CPT4h.sorted.dedup.bam --nomodel -g hs -f BAMPE -q 0.01 -n CB45_CPT4h
+
+### 5) Merging called peaks with [bedtools](https://bedtools.readthedocs.io/en/latest/)
+In this step we combine the called peaks in the previous step, sort the peaks, and merge them into a unique st of peaks.
+
+    cat *.narrowPeak | bedtools sort | bedtools merge > merged_peaks.bed
+
+
+### 6) Quantifying peaks
+
+    ./BAMscale cov --bed merged_peaks.bed --prefix ATAC_peaks.quant --bam CEM_CPT0h.sorted.dedup.bam --bam CEM_CPT2h.sorted.dedup.bam --bam CEM_CPT4h.sorted.dedup.bam --bam CB45_CPT0h.sorted.dedup.bam --bam CB45_CPT2h.sorted.dedup.bam --bam CB45_CPT4h.sorted.dedup.bam 
+
+### 4) (optional) Generating scaled coverage tracks
+Finally, we generate the scaled coverage tracks
+
+    ./BAMscale scale --bam CEM_CPT0h.sorted.dedup.bam -t 4
+    ./BAMscale scale --bam CEM_CPT2h.sorted.dedup.bam -t 4
+    ./BAMscale scale --bam CEM_CPT4h.sorted.dedup.bam -t 4
+    ./BAMscale scale --bam CB45_CPT0h.sorted.dedup.bam -t 4
+    ./BAMscale scale --bam CB45_CPT2h.sorted.dedup.bam -t 4
+    ./BAMscale scale --bam CB45_CPT4h.sorted.dedup.bam -t 4
+
+The output of the two commands will be two BigWig files. BAMscale "scale" function appends the ".bw" suffix to the end of the input file. For these two examples, the output names will be:
+
+    1) CEM_CPT0H.sorted.dedup.bam.bw
+    2) CEM_CPT2H.sorted.dedup.bam.bw
+    3) CEM_CPT4H.sorted.dedup.bam.bw
+    4) CB45_CPT0H.sorted.dedup.bam.bw
+    5) CB45_CPT2H.sorted.dedup.bam.bw
+    6) CB45_CPT4H.sorted.dedup.bam.bw
+
