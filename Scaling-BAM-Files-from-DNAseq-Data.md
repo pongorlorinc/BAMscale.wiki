@@ -82,7 +82,7 @@ The full set of available parameters:
     Performance options:
     	--threads|-t <int>	No. of threads to use (default: 1)
 
-## Normalization parameters
+## Normalization Parameters
 There are two options is scaling is set. Either you scale the coverages to the no. of sequenced bases (default), or to the number of reads. In case scaling is set to number of reads, BAM files from multiple samples have to be analyzed together, as the scaling is done by comparing the library size to the smallest library size.
 
 ## Scaling
@@ -91,30 +91,30 @@ This parameter tells BAMscale, if scaling should be performed, or not.
 ## Operations
 These are the main operations, that can be performed using this tool.
 
-    1) scaled: output scaled tracks.
-    2) unscaled: do not scale files in any way.
+    1) Scaled: output scaled tracks.
+    2) Unscaled: do not scale files in any way.
     2) log2: log2 transform against first BAM file.
-    3) ratio: coverage ratio against first BAM file.
-    4) subtract: subtract coverage against first BAM file.
-    5) rfd: OK-seq RFD calculation
+    3) Ratio: coverage ratio against first BAM file.
+    4) Subtract: subtract coverage against first BAM file.
+    5) RFD: OK-seq RFD calculation
 
 By default, the setting is "scaled". If scaling is disabled, this is set to "unscaled". 
 
 <br>
 
-**log2 transformation**
+**log2 Transformation**
 
 In this case, the log2 coverages of bins are calculated across the genome. **Important to note, that the second (or more) samples coverages are divided by the first file!!!**
 
 <br>
 
-**subtract transformation**
+**Subtract Transformation**
 
 In this case, the coverages are subtracted across the genome. **Important to note, that the second (or more) samples coverages are subtracted by the first file!!!**
 
 <br>
 
-**rfd transformation**
+**RFD Transformation**
 
 In this case, the RFD coverages are calculated. **This is a special case, and expects a single BAM file!!**
 A tutorial can be found [here](https://github.com/pongorlorinc/BAMscale/wiki/Detailed-usage:-OKseq-RFD-(Replication-fork-directionality)-track-generation)
@@ -123,7 +123,7 @@ A tutorial can be found [here](https://github.com/pongorlorinc/BAMscale/wiki/Det
 <br>
 
 
-**Description of some important parameters**
+**Description of Important Parameters**
 
 If there are regions (in a BED file) that might have unnecessarily high coverages which might skew you results, specify this in the command:
  
