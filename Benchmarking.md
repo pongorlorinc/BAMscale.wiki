@@ -23,12 +23,14 @@ Since BAMscale has multi-thread capabilities, we quantified peaks using 1, 4, an
 ### Validation
 Correlation of raw read counts between BEDTools and BAMscale was above 0.999 in all cases.
 
+<p align="center">
 <img src="https://github.com/pongorlorinc/BAMscale/blob/master/doc/images/ATAC-seq_peak_validation_CEM0h.png"  width="200" height="200" />
 <img src="https://github.com/pongorlorinc/BAMscale/blob/master/doc/images/ATAC-seq_peak_validation_CEM2h.png"  width="200" height="200" />
 <img src="https://github.com/pongorlorinc/BAMscale/blob/master/doc/images/ATAC-seq_peak_validation_CEM4h.png"  width="200" height="200" />
 <img src="https://github.com/pongorlorinc/BAMscale/blob/master/doc/images/ATAC-seq_peak_validation_CB450h.png"  width="200" height="200" />
 <img src="https://github.com/pongorlorinc/BAMscale/blob/master/doc/images/ATAC-seq_peak_validation_CB452h.png"  width="200" height="200" />
 <img src="https://github.com/pongorlorinc/BAMscale/blob/master/doc/images/ATAC-seq_peak_validation_CB454h.png"  width="200" height="200" />
+</p>
 
 ## Performance and validation of scaled coverage track generation
 Next we compared performance of coverage track generation to IGVTools and Deeptools [bamCoverage](https://deeptools.readthedocs.io/en/develop/content/tools/bamCoverage.html) programs. IGVTools can only generate unscaled tracks, with no read filter functionality. Deeptools "bamCoverage" on the other hand is capable of filtering reads and output scaled coverage tracks.
@@ -36,13 +38,16 @@ Next we compared performance of coverage track generation to IGVTools and Deepto
 ### Performance
 BAMscale using a single thread outperforms [IGVtools](https://software.broadinstitute.org/software/igv/igvtools), and outperforms deeptools (using 4 threads) by ~7-fold using a single thread. We see some performance increase by adding additional threads to BAMscale, but >4 threads is not suggested.
 
+<p align="center">
 <img src="https://github.com/pongorlorinc/BAMscale/blob/master/doc/images/ATAC-seq_coverage_benchmark.png"  width="300" height="400" />
+</p>
 
 ### Comparison
 Generated results from the three methods output similar results, with some minor differences in track height, due to differences in binning technique, and scaling.
 
+<p align="center">
 <img src="https://github.com/pongorlorinc/BAMscale/blob/master/doc/images/ATAC-seq_coverage_comparison.png"  width="400" height="125" />
-
+</p>
 
 ## Pre-processing ATAC-seq data
 ### 1) Aligning fastq files
