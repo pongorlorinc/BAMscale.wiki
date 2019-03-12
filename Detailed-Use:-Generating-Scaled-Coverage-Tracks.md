@@ -33,6 +33,8 @@ In this case, we will compare the ATAC-seq signal in CEM-CCRF cells that are unt
 
 In this example we can see a strong focal increase in the TOP1 gene promoter induced by CPT treatment (lower track), compared to the untreated (upper track) condition.
 
+**Note**: Since the coverage tracks are scales, it is possible to apply group scaling. In IGV this is done by highlighting the tracks, right-click and selecting group autoscale.
+
 <p align="center">
 <br>
 <img src="https://github.com/pongorlorinc/BAMscale/blob/master/doc/images/Detailed_usage_ATAC_exampleTOP1.png"  width="600" height="200" />
