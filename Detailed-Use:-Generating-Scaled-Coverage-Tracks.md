@@ -34,7 +34,11 @@ In this case, we will compare the ATAC-seq signal in CEM-CCRF cells that are unt
 In this example we can see a strong focal increase in the TOP1 gene promoter induced by CPT treatment (lower track), compared to the untreated (upper track) condition.
 
 <p align="center">
+<br>
+<br>
 <img src="https://github.com/pongorlorinc/BAMscale/blob/master/doc/images/Detailed_usage_ATAC_exampleTOP1.png"  width="600" height="200" />
+<br>
+<br>
 </p>
 
 ## Preparing Input Data for BAMscale
