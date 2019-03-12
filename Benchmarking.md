@@ -14,7 +14,7 @@ Sample processing was done as explained [here](https://github.com/pongorlorinc/B
 In the six processed ATAC-seq samples, a total of 32,819 peaks were identified (transposase-accessible chromatin regions).
 
 ### Performance
-Since BAMscale is multithreaded, we quantified peaks using 1, 4 and 8 threads. BEDtools' [multicov](https://bedtools.readthedocs.io/en/latest/content/tools/multicov.html) is a single threaded program, and was run once. BAMscale is >2-fold quicker than BEDtools using 4 threads, with similar performance using one thread. It is important to note, that BEDtools generates raw read counts only, while BAMscale outputs three different normalized tables as well (FPKM, TPM and library size). We suggest using 4 threads, since higher thread counts have minimal impact on performance. 
+Since BAMscale has multi-thread capabilities, we quantified peaks using 1, 4, and 8 threads. BEDtools' [multicov](https://bedtools.readthedocs.io/en/latest/content/tools/multicov.html) is a single threaded program, and was run once. BAMscale is >2-fold quicker than BEDtools using 4 threads, with similar performance using one thread. It is important to note, that BEDtools generates raw read counts only, while BAMscale outputs three different normalized tables as well (FPKM, TPM and library size). We suggest using 4 threads, since higher thread counts have minimal impact on performance. 
 
 <img src="https://github.com/pongorlorinc/BAMscale/blob/master/doc/images/ATAC-seq_peak_quant_benchmark.png"  width="300" height="400" />
 
