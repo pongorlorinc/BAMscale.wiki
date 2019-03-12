@@ -43,22 +43,22 @@ BAMscale using a single thread outperforms [IGVtools](https://software.broadinst
 </p>
 
 ### Comparison
-Generated results from the three methods output similar results, with some minor differences in track height, due to differences in binning technique, and scaling.
+Results from the three methods output related results, with some minor differences in track height, due to differences in binning technique and scaling.
 
 <p align="center">
 <img src="https://github.com/pongorlorinc/BAMscale/blob/master/doc/images/ATAC-seq_coverage_comparison.png"  width="400" height="125" />
 </p>
 
 ## Pre-processing ATAC-seq data
-### 1) Aligning fastq files
-Raw sequencing reads were downloaded with the fasterq-dump program [sratoolkit](https://github.com/ncbi/sra-tools), and aligned with the [BWA](https://github.com/lh3/bwa) mem aligner using default alignment settings (but multithreaded) to the hg19 human genome. Reads aligned with BWA were directly converted from SAM format to BAM format using [samtools](https://github.com/samtools/). 
+### 1) Aligning fastq Files
+Raw sequencing reads were downloaded using the fasterq-dump program [sratoolkit](https://github.com/ncbi/sra-tools), and aligned using the [BWA](https://github.com/lh3/bwa) mem aligner using default alignment settings (but multithreaded) to the hg19 human genome. Reads aligned with BWA were directly converted from SAM format to BAM format using [samtools](https://github.com/samtools/). 
 
     bwa mem -t 8 <hg19.idx> <PAIR1.fq> <PAIR2.fq> \
           | samtools view -Sbh \
           > out.unsorted.bam
 
-### 2) Sorting reads and marking duplicate reads (alignments)
-The aligned and unsorted reads were then sorted by samtools. Sorted reads were then indexed, duplicate reads were marked using [picard-tools](https://broadinstitute.github.io/picard/), and indexed one final time.
+### 2) Sorting Reads and Marking Duplicate Reads (alignments)
+The aligned and unsorted reads were then sorted by samtools. Sorted reads were then indexed, duplicate reads were marked using [picard-tools](https://broadinstitute.github.io/picard/), and indexed one additional time.
 
     samtools sort -o out.sorted.bam out.unsorted.bam
 
@@ -71,14 +71,14 @@ The aligned and unsorted reads were then sorted by samtools. Sorted reads were t
 
     samtools out.sorted.dedup.bam
 
-### 3) Peak calling
-Peaks were called using the [MACS2](https://github.com/taoliu/MACS) peak caller. Since the downloaded data was paired-end, the "BAMPE" flag was set. 
+### 3) Peak Calling
+Peaks were called using the [MACS2](https://github.com/taoliu/MACS) peak caller. Since the data was paired-end, the "BAMPE" flag was set. 
 
     macs2 callpeak -t out.sorted.dedup.bam --outdir outdir \
           -f BAMPE -g hs --cutoff-analysis -q 0.01 \
           
 
-### 4) Generating Uniform peak sets
+### 4) Generating Uniform Peak Sets
 Called peaks files were merged to create one [BED](https://genome.ucsc.edu/FAQ/FAQformat#format1) file for all samples (using the unix cat command). Since many peak positions are common across samples, peaks were first sorted based on their position, then merged into a unique set of peaks using bedtools.
 
     cat *.narrowPeak \
@@ -86,8 +86,8 @@ Called peaks files were merged to create one [BED](https://genome.ucsc.edu/FAQ/F
           | bedtools merge \
           > merged_peaks.bed   
 
-### 5) Quantifying peaks
-Peaks were quantified using the BAMscale "cov" function. The output of this step are tables with: raw read conts, FPKM, TPM and library size scaled peak scores. For comparison, we calculated raw read counts using the BEDTools "multicov" program.
+### 5) Quantifying Peaks
+Peaks were quantified using the BAMscale "cov" function. The output of this step are tables with: raw read counts, FPKM, TPM and library-size scaled peak-scores. For comparison, we calculated raw read counts using the BEDTools "multicov" program.
 
     ./BAMscale cov --bed merged_peaks.bed \
           --bam SAMPLE1.sorted.dedup.bam \
@@ -99,8 +99,8 @@ Peaks were quantified using the BAMscale "cov" function. The output of this step
           -bams SAMPLE1.sorted.dedup.bam SAMPLE2.sorted.dedup.bam SAMPLE3.sorted.dedup.bam \
           > Raw_coverages.bedtools.txt
 
-### 6) Generating scaled coverage tracks with BAMscale
-Scaled coverage tracks for each BAM file were generated with the BAMscale "scale" function. The default settings were used, meaning the bin coverages were scaled to the number of aligned bases divided by the gene length. As comparison, we generated coverage tracks with [IGVtools](https://software.broadinstitute.org/software/igv/igvtools) (using the [hg19](http://hgdownload.cse.ucsc.edu/goldenPath/hg19/bigZips/hg19.chrom.sizes) chromSize file) and deeptools [bamcoverage](https://deeptools.readthedocs.io/en/develop/content/tools/bamCoverage.html)
+### 6) Generating Scaled Coverage Tracks with BAMscale
+Scaled coverage tracks for each BAM file were generated with the BAMscale "scale" function. The default settings were utilized, meaning the coverages in bins were scaled to the number of aligned bases and divided by the gene length. As comparison, we generated coverage tracks with [IGVtools](https://software.broadinstitute.org/software/igv/igvtools) (using the [hg19](http://hgdownload.cse.ucsc.edu/goldenPath/hg19/bigZips/hg19.chrom.sizes) chromSize file) and deeptools [bamcoverage](https://deeptools.readthedocs.io/en/develop/content/tools/bamCoverage.html)
 
     ./BAMscale scale --bam SAMPLE1.sorted.dedup.bam
 
