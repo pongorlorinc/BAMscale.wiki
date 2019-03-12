@@ -1,6 +1,8 @@
 Welcome to the BAMscale wiki!
 
+<p align="center">
 <img src="https://github.com/pongorlorinc/BAMscale/blob/master/doc/images/MAIN.png"  width="1000" height="300" />
+</p>
 
 ## Manual for usage
 1. [Brief Usage](https://github.com/pongorlorinc/BAMscale/wiki/Brief-usage-examples)
