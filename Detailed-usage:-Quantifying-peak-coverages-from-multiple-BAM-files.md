@@ -13,7 +13,20 @@ This command will generate for files containing the quantified peaks:
     3. TPM normalized peaks
     4. library-size normalized peaks
 
-As a comparison, we will process data from [here](https://www.ncbi.nlm.nih.gov/pubmed/29395061).
+<br>
+<br>
+
+## Comparing ATAC-seq changes induced from treatment
+As input data, we will use ATAC-seq from:
+
+**"SLFN11 Blocks Stressed Replication Forks Independently of ATR. Mol Cell, 2018"**
+
+[Pubmed](https://www.ncbi.nlm.nih.gov/pubmed/29395061) and 
+[GEO page](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE101512).
+
+<br>
+<br>
+
 A detailed walkthrough of the processing can be seen [below](https://github.com/pongorlorinc/BAMscale/wiki/Detailed-usage%3A-Quantifying-peak-coverages-from-multiple-BAM-files/_edit#preparing-input-data-for-bamscale)!
 
 After alignment, peak calling, and merging peaks, we end up with 6 BAM files and one BED (the peaks) file. Three BAM files derive from CEM-CCRF cell line, that are either untreated, or treated with CPT for 2 or 4 hours. The other three BAM files are from CB45 (CEM-CCRF SLFN11 gene knockout) cells that were untreated, or treated with CPT for 2 or 4 hours.
