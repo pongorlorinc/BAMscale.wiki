@@ -1,4 +1,4 @@
-BAMscale can scale one (or more) BAM files to generate coverage tracks ready for visualization. This step generally takes ~3-5 minutes for standard ATAC-seq/ChIP-seq data to ~20 minutes for genome sequencing data (100Gb in total size) using 4 threads.
+BAMscale can scale one (or more) BAM files to generate coverage tracks ready for visualization. This step generally takes ~3-5 minutes for standard ATAC-seq/ChIP-seq data, and up to ~20 minutes for genome sequencing data (100Gb in total size) using 4 threads.
 
 There is one main parameter here: BAM file(s).
 
@@ -125,7 +125,7 @@ A tutorial can be found [here](https://github.com/pongorlorinc/BAMscale/wiki/Det
 
 **Description of some important parameters**
 
-If there are regions (in a BED file), that might have unnecessarily high coverages, that might skew you results, specify this in the command:
+If there are regions (in a BED file) that might have unnecessarily high coverages which might skew you results, specify this in the command:
  
     --bedsubtract <BEDfile> 
 
@@ -133,7 +133,7 @@ If you absolutely want to include duplicate alignments in the calculation, use t
 
     --keepdup
 
-If it is necessary, to count read pairs as one, use this flag: 
+If it is necessary to count read pairs as one, use this flag: 
 
     --frag
 
