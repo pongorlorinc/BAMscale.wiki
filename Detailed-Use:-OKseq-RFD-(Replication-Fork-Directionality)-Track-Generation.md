@@ -12,7 +12,7 @@ This command will generate three files in [BigWig](https://genome.ucsc.edu/golde
     2. Forward-Oriented (Watson Strand) Scaled Coverage Track 
     3. Reverse-Oriented (Crick Strand) Scaled Coverage Track 
 
-**comparison with a published dataset**
+**Comparison with Published Dataset**
 
 [Here](https://www.ncbi.nlm.nih.gov/pubmed/30078706) is a small comparison from published OK-seq in mouse.
 (_Generating the coverage tracks took ~3 minutes using 4 threads_). A detailed walkthrough of the processing can be seen below.
