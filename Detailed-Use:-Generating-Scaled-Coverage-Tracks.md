@@ -26,6 +26,9 @@ As a comparison, we processed data from:
 
 A detailed walkthrough of the processing can be seen [below](https://github.com/pongorlorinc/BAMscale/wiki/Detailed-usage%3A-Generating-scaled-coverage-tracks/_edit#preparing-input-data-for-bamscale)!
 
+<br>
+<br>
+
 In this case, we will compare the ATAC-seq signal in CEM-CCRF cells that are untreated ([SRR5831755](https://www.ncbi.nlm.nih.gov/sra/?term=SRR5831755)) or treated with CPT for 4 hours ([SRR5831757](https://www.ncbi.nlm.nih.gov/sra/?term=SRR5831757))
 
 In this example we can see a strong focal increase in the TOP1 gene promoter induced by CPT treatment (lower track), compared to the untreated (upper track) condition.
