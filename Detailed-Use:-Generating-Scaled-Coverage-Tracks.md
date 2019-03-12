@@ -35,13 +35,13 @@ In this example we can see a strong focal increase in the TOP1 gene promoter ind
 </p>
 
 ## Preparing input data for BAMscale
-### 1) Download files from SRA in fastq format
+### 1) Download Files from SRA in fastq Format
 The first step is to download the samples using the [sratoolkit](https://github.com/ncbi/sra-tools). 
 
      fasterq-dump SRR5831757 --split-3
      fasterq-dump SRR5831755 --split-3
 
-### 2) Aligning reads with BWA mem
+### 2) Aligning Reads with BWA "mem"
 Raw reads are aligned with the [BWA](https://github.com/lh3/bwa) mem aligner using default alignment settings (but multithreaded) to the hg19 human genome. Reads aligned with BWA were directly converted from SAM format to BAM format using [samtools](https://github.com/samtools/). 
 
 **Sample CEM_CPT0h (SRR5831755)**
@@ -54,7 +54,7 @@ Raw reads are aligned with the [BWA](https://github.com/lh3/bwa) mem aligner usi
     bwa mem -t 8 <hg19.idx> SRR5831757_1.fastq SRR5831757_2.fastq \
         | samtools view -Sbh > CEM_CPT4h.unsorted.bam
 
-### 3) Sorting reads and marking duplicates
+### 3) Sorting Reads and Marking Duplicates
 Next, we sort reads, mark duplicates, and index the BAM files.
 
 **Sample CEM_CPT0h (SRR5831755)**
@@ -83,7 +83,7 @@ Next, we sort reads, mark duplicates, and index the BAM files.
 
     samtools CEM_CPT4h.sorted.dedup.bam
 
-### 4) Generating scaled coverage tracks
+### 4) Generating Scaled Coverage Tracks
 Finally, we generate the scaled coverage tracks
 
     ./BAMscale scale --bam CEM_CPT0h.sorted.dedup.bam -t 4
