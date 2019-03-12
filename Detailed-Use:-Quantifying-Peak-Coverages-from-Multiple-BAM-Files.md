@@ -2,7 +2,7 @@ A detailed description can be found [here](https://github.com/pongorlorinc/BAMsc
 
 Quantification of peaks is a one step process with BAMscale. As input, you will need a bed file (with peaks to quantify) as well as one or more BAM files.
 
-**Basic command (example)**
+**Basic Command (example)**
 
     ./BAMscale cov --bed <preaks.bed> --bam <SAMPLE1.bam> --bam <SAMPLE2.bam> ... --bam <SAMPLEn.bam>
 
