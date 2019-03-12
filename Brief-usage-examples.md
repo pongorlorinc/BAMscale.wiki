@@ -7,6 +7,10 @@ A tutorial can be found [here](https://github.com/pongorlorinc/BAMscale/wiki/Det
 
 For more detail, go [here](https://github.com/pongorlorinc/BAMscale/wiki/Peak-quantifying).
 
+<br>
+
+When multiple samples (BAM files) are available, they should be processed together in one run.
+
 **Basic command (example)**
 
     ./BAMscale cov --bed <preaks.bed> --bam <SAMPLE1.bam> --bam <SAMPLE2.bam> ... --bam <SAMPLEn.bam>
