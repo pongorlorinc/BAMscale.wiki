@@ -33,7 +33,6 @@ When using this function, process **_one_** file at a time (otherwise the progra
 ## Preparing input data for BAMscale
 
 ### 1) Downloading Files from SRA in fastq Format
-Download
 
      fasterq-dump SRR7440353 --split-3
 
