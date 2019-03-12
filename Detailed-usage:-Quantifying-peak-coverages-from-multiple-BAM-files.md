@@ -14,15 +14,28 @@ This command will generate for files containing the quantified peaks:
     4. library-size normalized peaks
 
 As a comparison, we will process data from [here](https://www.ncbi.nlm.nih.gov/pubmed/29395061).
-A detailed walkthrough of the processing can be seen below!
+A detailed walkthrough of the processing can be seen [below](https://github.com/pongorlorinc/BAMscale/wiki/Detailed-usage%3A-Quantifying-peak-coverages-from-multiple-BAM-files/_edit#preparing-input-data-for-bamscale)!
 
-In this case, we will compare the global ATAC-seq signal in CEM-CCRF cells that are untreated or treated with CPT for 2,4 hours, as well as their SLFN11 knockout (CB45) counterparts.
+After alignment, peak calling, and merging peaks, we end up with 6 BAM files and one BED (the peaks) file. Three BAM files derive from CEM-CCRF cell line, that are either untreated, or treated with CPT for 2 or 4 hours. The other three BAM files are from CB45 (CEM-CCRF SLFN11 gene knockout) cells that were untreated, or treated with CPT for 2 or 4 hours.
 
-After processing the files (alignment to peak calling), we can quantify the peaks with the following command:
+Quantifying peaks to compare the global ATAC-seq signal changes in the BAM files can be done with the following command:
 
-    ./BAMscale cov --bed merged_peaks.bed --prefix ATAC_peaks.quant --bam CEM_CPT0h.sorted.dedup.bam --bam CEM_CPT2h.sorted.dedup.bam --bam CEM_CPT4h.sorted.dedup.bam --bam CB45_CPT0h.sorted.dedup.bam --bam CB45_CPT2h.sorted.dedup.bam --bam CB45_CPT4h.sorted.dedup.bam 
+    ./BAMscale cov --bed merged_peaks.bed --prefix ATAC_peaks.quant \
+        --bam CEM_CPT0h.sorted.dedup.bam \
+        --bam CEM_CPT2h.sorted.dedup.bam \
+        --bam CEM_CPT4h.sorted.dedup.bam \
+        --bam CB45_CPT0h.sorted.dedup.bam \
+        --bam CB45_CPT2h.sorted.dedup.bam \
+        --bam CB45_CPT4h.sorted.dedup.bam 
 
-The generated count matrices, with the scaled peak scores can be used to plot with a preferred tool, or with an R script we include an can be found here (LINK). The script uses [ggplot2](https://cran.r-project.org/web/packages/ggplot2/ggplot2.pdf).
+Four files are generated from this step:
+
+    ATAC_peaks.quant.FPKM_normalized_coverages.tsv
+    ATAC_peaks.quant.TPM_normalized_coverages.tsv
+    ATAC_peaks.quant.Library_normalized_coverages.tsv
+    ATAC_peaks.quant.raw_coverages.tsv
+
+The generated count matrices, with the scaled peak scores can be used to plot with a preferred tool, or with an R script we include (here LINK). The script uses [ggplot2](https://cran.r-project.org/web/packages/ggplot2/ggplot2.pdf).
 
 <br>
 <br>
