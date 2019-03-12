@@ -22,9 +22,26 @@ After processing the files (alignment to peak calling), we can quantify the peak
 
     ./BAMscale cov --bed merged_peaks.bed --prefix ATAC_peaks.quant --bam CEM_CPT0h.sorted.dedup.bam --bam CEM_CPT2h.sorted.dedup.bam --bam CEM_CPT4h.sorted.dedup.bam --bam CB45_CPT0h.sorted.dedup.bam --bam CB45_CPT2h.sorted.dedup.bam --bam CB45_CPT4h.sorted.dedup.bam 
 
-The generated count matrices, with the scaled peak scores can be used to plot with a preferred tool, or with an R script we include an can be found here (LINK).
+The generated count matrices, with the scaled peak scores can be used to plot with a preferred tool, or with an R script we include an can be found here (LINK). The script uses [ggplot2](https://cran.r-project.org/web/packages/ggplot2/ggplot2.pdf).
 
-### FIGURES here
+**A) SLFN11+ (CEM) cells untreated [x-axis] vs. treated with CPT (2h, 4h) [y-axis]**
+
+As we can see from the dotplots (heatmap), there are some ATAC sites that open from treatment.
+
+<img src="https://github.com/pongorlorinc/BAMscale/blob/master/doc/images/Detailed_usage_peakQuant_CEM_2h_vs_0h.png" width="250" height="200" />
+<img src="https://github.com/pongorlorinc/BAMscale/blob/master/doc/images/Detailed_usage_peakQuant_CEM_4h_vs_0h.png"  width="250" height="200" />
+
+<br>
+<br>
+
+**B) SLFN11- (CB45) cells untreated [x-axis] vs. treated with CPT (2h, 4h) [y-axis]**
+
+In case of the SLFN11 negative cells, ATAC-sites do not change from treatment
+
+As we can see from the dotplots (heatmap), a big portion of peaks does not change, but there are some ATAC sites that open from treatment.
+
+<img src="https://github.com/pongorlorinc/BAMscale/blob/master/doc/images/Detailed_usage_peakQuant_CB45_2h_vs_0h.png" width="250" height="200" />
+<img src="https://github.com/pongorlorinc/BAMscale/blob/master/doc/images/Detailed_usage_peakQuant_CB45_4h_vs_0h.png"  width="250" height="200" />
 
 ## Preparing input data for BAMscale
 ### 1) Download files from SRA in fastq format
