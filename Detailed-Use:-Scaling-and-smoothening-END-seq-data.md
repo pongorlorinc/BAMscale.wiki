@@ -26,9 +26,14 @@ These commands will output two BigWig files:
 
 As comparison, we can download the BigWig files from the paper that was deposited for the samples [END_seq_aB_28h_NT_rep1](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM3227947) and [END_seq_aB_28h_HU_28h_10mM_rep1](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM3227944) (bottom of the GEO page). Additionally, we can compare the results to the OK-seq as well ([OK_seq_aB_72h_NT_rep1](https://www.ncbi.nlm.nih.gov/sra/?term=SRR7440353)). We have a short [tutorial](https://github.com/pongorlorinc/BAMscale/wiki/Detailed-Use:-OKseq-RFD-(Replication-Fork-Directionality)-Track-Generation), where we reproduce the OK-seq results.
 
+<br>
+<br>
+
+The upper two (blue) tacks are from the paper, as well as the third OK-seq track. The lower three tracks are the reproduced results here and at the OK-seq example.
+
 <p align="center">
 <br>
-<img src="https://github.com/pongorlorinc/BAMscale/blob/master/doc/images/Detailed_usage_ENDseq.png"  width="600" height="200" />
+<img src="https://github.com/pongorlorinc/BAMscale/blob/master/doc/images/Detailed_usage_ENDseq.png"  width="600" height="250" />
 <br>
 <br>
 </p>
