@@ -39,6 +39,30 @@ The command will output three BigWig files:
     3) Repli_seq_aB_48h_NT_rep1.sorted.dedup.bam_vs_Repli_seq_rB_0h_NT_rep1.sorted.dedup.bam.log2.bw
 
 
+As a comparison, we will add the [END-seq](https://github.com/pongorlorinc/BAMscale/wiki/Detailed-Use:-Scaling-and-smoothening-END-seq-data) and [OK-seq](https://github.com/pongorlorinc/BAMscale/wiki/Detailed-Use:-OKseq-RFD-(Replication-Fork-Directionality)-Track-Generation) data as well. 
+
+The upper track is the replication timing (log2) coverage track. The middle two tracks are from END-seq data, while the (green/red) dotplot is the OK-seq data.
+
+**Chromosome 1 (full)**
+<p align="center">
+<br>
+<img src="https://github.com/pongorlorinc/BAMscale/blob/master/doc/images/Detailed_usage_RepTime_full.png"  width="600" height="200" />
+<br>
+<br>
+</p>
+
+The upper track is the replication timing (log2) coverage track. The while the (green/red) dotplot is the OK-seq data, while the bottom two tacks are from END-seq. As you can see in the figure, this region is early replicating, plus the END-seq and OK-seq coverages have similar signal positions. 
+
+**Chromosome 1 (region from publication)**
+<p align="center">
+<br>
+<img src="https://github.com/pongorlorinc/BAMscale/blob/master/doc/images/Detailed_usage_RepTime_closer.png"  width="600" height="200" />
+<br>
+<br>
+</p>
+
+
+
 ## Preparing input data for BAMscale
 
 ### 1) Download Files from SRA in fastq Format
