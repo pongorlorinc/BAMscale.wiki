@@ -15,4 +15,4 @@ Welcome to the BAMscale wiki!
 2. [Quantifying ATAC-seq peaks](https://github.com/pongorlorinc/BAMscale/wiki/Detailed-usage:-Quantifying-peak-coverages-from-multiple-BAM-files)
 3. [Generating scaled coverage tracks](https://github.com/pongorlorinc/BAMscale/wiki/Detailed-usage:-Generating-scaled-coverage-tracks)
 4. [Log2 coverage track for replication timing type data](https://github.com/pongorlorinc/BAMscale/wiki/Detailed-usage:-Replication-timing-and-(or)-log2-coverage-ratio-from-two-BAM-files)
-5. [Smoothening function for coverage tracks](https://github.com/pongorlorinc/BAMscale/wiki/Detailed-usage-example:-generating-smoothened-coverage-tracks)
+5. [Smoothening function for coverage tracks](https://github.com/pongorlorinc/BAMscale/wiki/Detailed-usage:-smoothened-coverage-tracks)
