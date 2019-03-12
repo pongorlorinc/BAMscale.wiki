@@ -10,7 +10,7 @@ Data from ATAC-seq was used:
 
 Sample processing was done as explained [here](https://github.com/pongorlorinc/BAMscale/wiki/Benchmarking#pre-processing-atac-seq-data).
 
-## Performance and validation of peak quantification
+## Performance and Validation of Peak Quantification
 In the six processed ATAC-seq samples, a total of 32,819 peaks were identified (transposase-accessible chromatin regions).
 
 ### Performance
