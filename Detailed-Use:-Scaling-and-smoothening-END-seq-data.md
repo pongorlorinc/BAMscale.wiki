@@ -8,6 +8,21 @@ The article can be found [here](https://www.ncbi.nlm.nih.gov/pubmed/30078706), t
 
 The complete analysis steps can be found [below](https://github.com/pongorlorinc/BAMscale/wiki/Detailed-Use%3A-Scaling-and-smoothening-END-seq-data/#preparing-input-data-for-bamscale)
 
+We will reproduce the results shown in the first figure of the paper, comparing END-seq signal in non-treated (NT) and 10mM HU treated B-cells (using the first replicates).
+
+**Untreated sample** [END_seq_aB_28h_NT_rep1](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM3227947)
+
+**Treated sample** [END_seq_aB_28h_HU_28h_10mM_rep1](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM3227944)
+
+If we have the two BAM files, we can simply generate the coverage tracks by running:
+
+    ./BAMscale scale --bam END_seq_aB_28h_HU_28h_10mM_rep1.sorted.dedup.bam -t 4
+    ./BAMscale scale --bam END_seq_aB_28h_HU_28h_10mM_rep1.sorted.dedup.bam -t 4
+
+These commands will output two BigWig files:
+
+    1) END_seq_aB_28h_HU_28h_10mM_rep1.sorted.dedup.bam.bw
+    2) END_seq_aB_28h_HU_28h_10mM_rep1.sorted.dedup.bam.bw
 
 
 ## Preparing input data for BAMscale
@@ -15,58 +30,58 @@ The complete analysis steps can be found [below](https://github.com/pongorlorinc
 ### 1) Download Files from SRA in fastq Format
 The first step is to download the samples using the [sratoolkit](https://github.com/ncbi/sra-tools). 
 
-     fasterq-dump SRR5831757 --split-3
-     fasterq-dump SRR5831755 --split-3
+     fasterq-dump SRR7440330 --progress --split-3
+     fasterq-dump SRR7440327 --progress --split-3
 
 ### 2) Aligning Reads with BWA "mem"
 Raw reads are aligned with the [BWA](https://github.com/lh3/bwa) mem aligner using default alignment settings (but multithreaded) to the hg19 human genome. Reads aligned with BWA were directly converted from SAM format to BAM format using [samtools](https://github.com/samtools/). 
 
-**Sample CEM_CPT0h (SRR5831755)**
+**Sample END_seq_aB_28h_NT_rep1 (SRR7440330)**
 
-    bwa mem -t 8 <hg19.idx> SRR5831755_1.fastq SRR5831755_2.fastq \
-        | samtools view -Sbh > CEM_CPT0h.unsorted.bam
+    bwa mem -t 8 <mm10.idx> SRR7440330.fastq \
+        | samtools view -Sbh > END_seq_aB_28h_NT_rep1.unsorted.bam
 
-**Sample CEM_CPT4h (SRR5831757)**
+**Sample END_seq_aB_28h_HU_28h_10mM_rep1 (SRR7440327)**
 
-    bwa mem -t 8 <hg19.idx> SRR5831757_1.fastq SRR5831757_2.fastq \
-        | samtools view -Sbh > CEM_CPT4h.unsorted.bam
+    bwa mem -t 8 <mm10.idx> SRR7440327.fastq \
+        | samtools view -Sbh > END_seq_aB_28h_HU_28h_10mM_rep1.unsorted.bam
 
 ### 3) Sorting Reads and Marking Duplicates
 Next, we sort reads, mark duplicates, and index the BAM files.
 
-**Sample CEM_CPT0h (SRR5831755)**
+**Sample END_seq_aB_28h_NT_rep1 (SRR7440330)**
 
-    samtools sort -o CEM_CPT0h.sorted.bam CEM_CPT0h.unsorted.bam
+    samtools sort -o END_seq_aB_28h_NT_rep1.sorted.bam END_seq_aB_28h_NT_rep1.unsorted.bam
 
-    samtools index CEM_CPT0h.sorted.bam
-
-    java -Xmx8g -jar picardtools.jar MarkDuplicates \
-          I=CEM_CPT0h.sorted.bam \
-          O=CEM_CPT0h.sorted.dedup.bam \
-          M=CEM_CPT0h.sorted.dedup.metrics
-
-    samtools index CEM_CPT0h.sorted.dedup.bam
-
-**Sample CEM_CPT4h (SRR5831757)**
-
-    samtools sort -o CEM_CPT4h.sorted.bam CEM_CPT4h.unsorted.bam
-
-    samtools index CEM_CPT4h.sorted.bam
+    samtools index END_seq_aB_28h_NT_rep1.sorted.bam
 
     java -Xmx8g -jar picardtools.jar MarkDuplicates \
-          I=CEM_CPT4h.sorted.bam \
-          O=CEM_CPT4h.sorted.dedup.bam \
-          M=CEM_CPT4h.sorted.dedup.metrics
+          I=END_seq_aB_28h_NT_rep1.sorted.bam \
+          O=END_seq_aB_28h_NT_rep1.sorted.dedup.bam \
+          M=END_seq_aB_28h_NT_rep1.sorted.dedup.metrics
 
-    samtools CEM_CPT4h.sorted.dedup.bam
+    samtools index END_seq_aB_28h_NT_rep1.sorted.dedup.bam
+
+**Sample END_seq_aB_28h_HU_28h_10mM_rep1 (SRR7440327)**
+
+    samtools sort -o END_seq_aB_28h_HU_28h_10mM_rep1.sorted.bam END_seq_aB_28h_HU_28h_10mM_rep1.unsorted.bam
+
+    samtools index END_seq_aB_28h_HU_28h_10mM_rep1.sorted.bam
+
+    java -Xmx8g -jar picardtools.jar MarkDuplicates \
+          I=END_seq_aB_28h_HU_28h_10mM_rep1.sorted.bam \
+          O=END_seq_aB_28h_HU_28h_10mM_rep1.sorted.dedup.bam \
+          M=END_seq_aB_28h_HU_28h_10mM_rep1.sorted.dedup.metrics
+
+    samtools END_seq_aB_28h_HU_28h_10mM_rep1.sorted.dedup.bam
 
 ### 4) Generating Scaled Coverage Tracks
 Finally, we generate the scaled coverage tracks
 
-    ./BAMscale scale --bam CEM_CPT0h.sorted.dedup.bam -t 4
-    ./BAMscale scale --bam CEM_CPT4h.sorted.dedup.bam -t 4
+    ./BAMscale scale --bam END_seq_aB_28h_HU_28h_10mM_rep1.sorted.dedup.bam -t 4
+    ./BAMscale scale --bam END_seq_aB_28h_HU_28h_10mM_rep1.sorted.dedup.bam -t 4
 
 The output of the two commands will be two BigWig files. BAMscale "scale" function appends the ".bw" suffix to the end of the input file. For these two examples, the output names will be:
 
-    1) CEM_CPT0H.sorted.dedup.bam.bw
-    2) CEM_CPT4H.sorted.dedup.bam.bw
+    1) END_seq_aB_28h_HU_28h_10mM_rep1.sorted.dedup.bam.bw
+    2) END_seq_aB_28h_HU_28h_10mM_rep1.sorted.dedup.bam.bw
