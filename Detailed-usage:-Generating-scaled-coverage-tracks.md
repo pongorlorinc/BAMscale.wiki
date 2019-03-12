@@ -12,10 +12,19 @@ The output of the two command is a BigWig file. BAMscale "scale" function append
 
     sample.bam.bw
 
-**comparison with a published dataset**
+### Comparison with a published dataset
 
-As a comparison, we will process data from [here](https://www.ncbi.nlm.nih.gov/pubmed/29395061).
-A detailed walkthrough of the processing can be seen below!
+As a comparison, we will process data from:
+
+**"SLFN11 Blocks Stressed Replication Forks Independently of ATR. Mol Cell, 2018"**
+
+[Pubmed](https://www.ncbi.nlm.nih.gov/pubmed/29395061) and 
+[GEO page](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE101512).
+
+<br>
+<br>
+
+A detailed walkthrough of the processing can be seen [below](https://github.com/pongorlorinc/BAMscale/wiki/Detailed-usage%3A-Generating-scaled-coverage-tracks/_edit#preparing-input-data-for-bamscale)!
 
 In this case, we will compare the ATAC-seq signal in CEM-CCRF cells that are untreated ([SRR5831755](https://www.ncbi.nlm.nih.gov/sra/?term=SRR5831755)) or treated with CPT for 4 hours ([SRR5831757](https://www.ncbi.nlm.nih.gov/sra/?term=SRR5831757))
 
