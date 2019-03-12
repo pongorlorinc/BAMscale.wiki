@@ -1,7 +1,7 @@
 For benchmarking and validation purposes, we processed published ATAC-seq data, quantified peak coverages, and generated scaled coverage tracks. To provide comparisons, we used [BEDtools](https://bedtools.readthedocs.io/en/latest/) for validation of performance and raw read counts, and developed coverage-track generation benchmarks with [IGVTools](https://software.broadinstitute.org/software/igv/igvtools) and [Deeptools](https://deeptools.readthedocs.io/en/develop/index.html) ([bamCoverage](https://deeptools.readthedocs.io/en/develop/content/tools/bamCoverage.html)).
 
 ### Input dataset
-For benchmarking purposes, data from ATAC-seq was used:
+Data from ATAC-seq was used:
 
 "SLFN11 Blocks Stressed Replication Forks Independently of ATR. Mol Cell, 2018"
 
