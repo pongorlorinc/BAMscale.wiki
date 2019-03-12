@@ -12,7 +12,7 @@ Welcome to the BAMscale wiki!
 5. [Scaling Samples with "scale" from DNA-seq Data](https://github.com/pongorlorinc/BAMscale/wiki/Scaling-BAM-files-from-DNA-seq-data)
 6. [Generating RFD Track from OK-seq](https://github.com/pongorlorinc/BAMscale/wiki/Detailed-usage:-OKseq-RFD-(Replication-fork-directionality)-track-generation)
 
-## Some more detailed tutorials
+## Detailed Tutorials
 1. [OK-seq](https://github.com/pongorlorinc/BAMscale/wiki/Detailed-usage:-OKseq-RFD-(Replication-fork-directionality)-track-generation) Replication fork directionality (RFD) track generation
 2. [Quantifying ATAC-seq Peaks](https://github.com/pongorlorinc/BAMscale/wiki/Detailed-usage:-Quantifying-peak-coverages-from-multiple-BAM-files)
 3. [Generating Scaled Coverage Tracks](https://github.com/pongorlorinc/BAMscale/wiki/Detailed-usage:-Generating-scaled-coverage-tracks)
