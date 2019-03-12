@@ -97,7 +97,7 @@ Filtering based on mapping quality (eg. 10):
 </p>
 
 
-## Normalization of read counts
+## Normalization of Read Counts
 After peak quantification, three different matrices are outputted for three normalization methods.  
 
 ### 1) FPKM Normalization
@@ -115,7 +115,7 @@ A standard normalization method. Read counts are divided by the length of peaks 
 
 This is the most widely used, as it scales for library size, and peak length as well.
 
-### 2) Library size normalization
+### 2) Library-Size Normalization
 This is a simpler method that normalizes to the library of the smallest sample, without normalizing for peak lengths. 
 
 <p align="center">
@@ -128,7 +128,7 @@ This is a simpler method that normalizes to the library of the smallest sample, 
 <br> 
 </p>
 
-### 3) TPM normalization
+### 3) TPM Normalization
 A very similar method to FPKM. First, the reads/kilo (RPK) is summed of for every peak in each sample. The total RPK of every sample is divided by 1 million, giving the "per million" scaling for each sample. After that, the RPK of every peak is divided by the samples scaling factor.  
 
 <p align="center">
