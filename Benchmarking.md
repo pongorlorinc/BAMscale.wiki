@@ -16,7 +16,9 @@ In the six processed ATAC-seq samples, a total of 32,819 peaks were identified (
 ### Performance
 Since BAMscale has multi-thread capabilities, we quantified peaks using 1, 4, and 8 threads. BEDtools' [multicov](https://bedtools.readthedocs.io/en/latest/content/tools/multicov.html) is a single threaded program, and was run once. BAMscale is >2-fold quicker than BEDtools using 4 threads, with similar performance using one thread. It is important to note, that BEDtools generates raw read counts only, while BAMscale outputs three different normalized tables as well (FPKM, TPM and library size). We suggest using 4 threads, since higher thread counts have minimal impact on performance. 
 
+<p align="center">
 <img src="https://github.com/pongorlorinc/BAMscale/blob/master/doc/images/ATAC-seq_peak_quant_benchmark.png"  width="300" height="400" />
+</p>
 
 ### Validation
 Correlation of raw read counts between BEDTools and BAMscale was above 0.999 in all cases.
@@ -103,4 +105,3 @@ Scaled coverage tracks for each BAM file were generated with the BAMscale "scale
         -o SAMPLE1.sorted.dedup.bam.bw \
         --normalizeUsing RPGC \
         -b SAMPLE1.sorted.dedup.bam 
-
