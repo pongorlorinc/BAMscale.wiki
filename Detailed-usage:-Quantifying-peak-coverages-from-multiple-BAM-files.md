@@ -24,6 +24,9 @@ After processing the files (alignment to peak calling), we can quantify the peak
 
 The generated count matrices, with the scaled peak scores can be used to plot with a preferred tool, or with an R script we include an can be found here (LINK). The script uses [ggplot2](https://cran.r-project.org/web/packages/ggplot2/ggplot2.pdf).
 
+<br>
+<br>
+
 **A) SLFN11+ (CEM) cells untreated [x-axis] vs. treated with CPT (2h, 4h) [y-axis]**
 
 As we can see from the dotplots (heatmap), there are some ATAC sites that open from treatment.
