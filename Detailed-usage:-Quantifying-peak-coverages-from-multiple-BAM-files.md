@@ -13,6 +13,19 @@ This command will generate for files containing the quantified peaks:
     3. TPM normalized peaks
     4. library-size normalized peaks
 
+As a comparison, we will process data from [here](https://www.ncbi.nlm.nih.gov/pubmed/29395061).
+A detailed walkthrough of the processing can be seen below!
+
+In this case, we will compare the global ATAC-seq signal in CEM-CCRF cells that are untreated or treated with CPT for 2,4 hours, as well as their SLFN11 knockout (CB45) counterparts.
+
+After processing the files (alignment to peak calling), we can quantify the peaks with the following command:
+
+    ./BAMscale cov --bed merged_peaks.bed --prefix ATAC_peaks.quant --bam CEM_CPT0h.sorted.dedup.bam --bam CEM_CPT2h.sorted.dedup.bam --bam CEM_CPT4h.sorted.dedup.bam --bam CB45_CPT0h.sorted.dedup.bam --bam CB45_CPT2h.sorted.dedup.bam --bam CB45_CPT4h.sorted.dedup.bam 
+
+The generated count matrices, with the scaled peak scores can be used to plot with a preferred tool, or with an R script we include an can be found here (LINK).
+
+### FIGURES here
+
 ## Preparing input data for BAMscale
 ### 1) Download files from SRA in fastq format
 The first step is to download the samples using the [sratoolkit](https://github.com/ncbi/sra-tools). 
@@ -154,7 +167,7 @@ In this step we combine the called peaks in the previous step, sort the peaks, a
     cat *.narrowPeak | bedtools sort | bedtools merge > merged_peaks.bed
 
 
-### 6) Quantifying peaks
+### 6) Quantifying peaks with BAMscale
 
     ./BAMscale cov --bed merged_peaks.bed --prefix ATAC_peaks.quant --bam CEM_CPT0h.sorted.dedup.bam --bam CEM_CPT2h.sorted.dedup.bam --bam CEM_CPT4h.sorted.dedup.bam --bam CB45_CPT0h.sorted.dedup.bam --bam CB45_CPT2h.sorted.dedup.bam --bam CB45_CPT4h.sorted.dedup.bam 
 
