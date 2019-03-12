@@ -16,13 +16,15 @@ We will reproduce the results shown in the first figure of the paper, comparing 
 
 If we have the two BAM files, we can simply generate the coverage tracks by running:
 
-    ./BAMscale scale --bam END_seq_aB_28h_HU_28h_10mM_rep1.sorted.dedup.bam -t 4
+    ./BAMscale scale --bam END_seq_aB_28h_NT_rep1.sorted.dedup.bam -t 4
     ./BAMscale scale --bam END_seq_aB_28h_HU_28h_10mM_rep1.sorted.dedup.bam -t 4
 
 These commands will output two BigWig files:
 
-    1) END_seq_aB_28h_HU_28h_10mM_rep1.sorted.dedup.bam.bw
+    1) END_seq_aB_28h_NT_rep1.sorted.dedup.bam.bw
     2) END_seq_aB_28h_HU_28h_10mM_rep1.sorted.dedup.bam.bw
+
+As comparison, we can download the BigWig files from the paper that was deposited for the samples [END_seq_aB_28h_NT_rep1](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM3227947) and [END_seq_aB_28h_HU_28h_10mM_rep1](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM3227944) (bottom of the GEO page).
 
 
 ## Preparing input data for BAMscale
@@ -78,10 +80,10 @@ Next, we sort reads, mark duplicates, and index the BAM files.
 ### 4) Generating Scaled Coverage Tracks
 Finally, we generate the scaled coverage tracks
 
-    ./BAMscale scale --bam END_seq_aB_28h_HU_28h_10mM_rep1.sorted.dedup.bam -t 4
+    ./BAMscale scale --bam END_seq_aB_28h_NT_rep1.sorted.dedup.bam -t 4
     ./BAMscale scale --bam END_seq_aB_28h_HU_28h_10mM_rep1.sorted.dedup.bam -t 4
 
 The output of the two commands will be two BigWig files. BAMscale "scale" function appends the ".bw" suffix to the end of the input file. For these two examples, the output names will be:
 
-    1) END_seq_aB_28h_HU_28h_10mM_rep1.sorted.dedup.bam.bw
+    1) END_seq_aB_28h_NT_rep1.sorted.dedup.bam.bw
     2) END_seq_aB_28h_HU_28h_10mM_rep1.sorted.dedup.bam.bw
