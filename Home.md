@@ -4,7 +4,7 @@ Welcome to the BAMscale wiki!
 <img src="https://github.com/pongorlorinc/BAMscale/blob/master/doc/images/MAIN.png"  width="1000" height="300" />
 </p>
 
-## Manual for usage
+## Manual For Use
 1. [Brief Usage](https://github.com/pongorlorinc/BAMscale/wiki/Brief-usage-examples)
 2. [Installation](https://github.com/pongorlorinc/BAMscale/wiki/Installation)
 3. [Benchmarks](https://github.com/pongorlorinc/BAMscale/wiki/Benchmarking)
