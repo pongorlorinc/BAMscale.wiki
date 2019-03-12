@@ -12,9 +12,9 @@ The output of the two command is a BigWig file. BAMscale "scale" function append
 
     sample.bam.bw
 
-### Comparison with a published dataset
+### Comparison with Published Dataset
 
-As a comparison, we will process data from:
+As a comparison, we processed data from:
 
 **"SLFN11 Blocks Stressed Replication Forks Independently of ATR. Mol Cell, 2018"**
 
@@ -34,7 +34,7 @@ In this example we can see a strong focal increase in the TOP1 gene promoter ind
 <img src="https://github.com/pongorlorinc/BAMscale/blob/master/doc/images/Detailed_usage_ATAC_exampleTOP1.png"  width="600" height="200" />
 </p>
 
-## Preparing input data for BAMscale
+## Preparing Input Data for BAMscale
 ### 1) Download Files from SRA in fastq Format
 The first step is to download the samples using the [sratoolkit](https://github.com/ncbi/sra-tools). 
 
