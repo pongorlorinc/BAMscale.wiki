@@ -2,13 +2,14 @@ __END-seq__ can be used to identify double-strand breaks at a base pair resoluti
 
 In this tutorial, we will process END-seq data from:
 
+<br>
+
 "**Dual Roles of Poly(dA:dT) Tracts in Replication Initiation and Fork Collapse**"
 
 The article can be found [here](https://www.ncbi.nlm.nih.gov/pubmed/30078706), this is the [GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE116321) profile with the data.
 
 The complete analysis steps can be found [below](https://github.com/pongorlorinc/BAMscale/wiki/Detailed-Use%3A-Scaling-and-smoothening-END-seq-data/#preparing-input-data-for-bamscale).
 
-<br>
 <br>
 
 We will reproduce the results shown in the first figure of the paper, comparing END-seq signal in non-treated (NT) and 10mM HU treated B-cells (using the first replicates).
