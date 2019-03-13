@@ -1,6 +1,6 @@
 In some special cases (like replication timing data), you have to perform signal smoothening, meaning instead of getting the coverage of one bin, you calculate the average coverage of the surrounding bins.
 
-The smoothening parameter is changed with 
+The smoothening parameter is changed with: 
 
     --smoothen <int>
 
