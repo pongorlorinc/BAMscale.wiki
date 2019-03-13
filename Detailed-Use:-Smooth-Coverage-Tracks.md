@@ -4,7 +4,7 @@ The smoothening parameter is changed with:
 
     --smoothen <int>
 
-where <int> is the number of bins on **both sides** to use for smoothening. 
+where \<int\> is the number of bins on **both sides** to use for smoothening. 
 
 **Replication Timing**
 
