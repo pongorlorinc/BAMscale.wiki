@@ -6,7 +6,7 @@ The smoothening parameter is changed with
 
 where <int> is the number of bins on **both sides** to use for smoothening. 
 
-**Replication timig**
+**Replication Timing**
 
 In our analyses, we generally use three main parameters: 1) bin size set to 100bp, 2) set the operation to "log2" and 3) smoothening set to 500 bins. This tells BAMscale, to calculate the average of -500 to +500 bins for each bin (of length 100bp), meaning that one bin is the average of 10k bases (500bins * 100binsize * 2).
 
