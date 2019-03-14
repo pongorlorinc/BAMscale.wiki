@@ -56,4 +56,4 @@ When using this function, process **_one_** file at a time (otherwise the progra
 
 ### 4) Generating RFD Tracks and Scaled Watson/Crick Strand Coverage Tracks
 
-    ./BAMscale scale --bam SRR7440353.sorted.dedup.bam --operation rfd --binsize 10000
+    ./BAMscale scale --bam SRR7440353.sorted.dedup.bam --operation rfd --binsize 1000
