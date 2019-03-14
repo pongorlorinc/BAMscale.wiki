@@ -2,7 +2,7 @@ Generating RFD track and scaled Watson/Crick strand coverage tracks is a one ste
 
 **Basic Command (example)**
 
-    ./BAMscale scale --bam <INPUT_OKseq.bam> --operation rfd --binsize 10000 -t 4
+    ./BAMscale scale --bam <INPUT_OKseq.bam> --operation rfd --binsize 1000 -t 4
 
 Specifying "-t 4" tells BAMscale, to use 4 processing threads, instead of the default (1 thread). Each chromosome is processed by a single thread, so in this example, 4 chromosomes are processed in parallel. Note: increasing no. of threads over 4 might not increase performance substantially ([benchmarks](https://github.com/pongorlorinc/BAMscale/wiki/Benchmarking)).
 
